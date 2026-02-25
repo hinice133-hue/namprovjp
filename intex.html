@@ -1,7 +1,4 @@
-<!--Bài 3-Lab5.1
-    Bài 1-Lab5.2
-    Lab6.1 
-    Lab6.2 -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,10 +84,11 @@
             height: 700px;
             text-align: center;
             padding-top: 10%;
+            top: 80px;
+            left: 0;
             /* làm chìm ảnh */
-            background: linear-gradient(to bottom,rgb(0,0,0,0.9),rgb(0,0,0,0.2)),url(https://giayhaanh.vn/wp-content/uploads/2025/10/banner-quang-cao-giay-the-thao-voi-hinh-anh-an-tuong-va-thong-diep-ro-rang.jpg) center/cover;;
             cursor: pointer;
-
+            
             animation: show 1.5s 1s ease-out;
             animation-fill-mode: backwards;
             transition: 0.3s;
@@ -101,7 +99,8 @@
 
         .main-contents{
             /* border: 2px rgb(226, 93, 93) solid; */
-            color: white;
+            color: rgb(42, 218, 218);
+            text-shadow: 3px 3px 5px #040685;
             
         }
         .main-contents p{
@@ -494,13 +493,83 @@
             padding: 15px;
             margin-top: 30px;
         }
+         /* css slide show */
+.slideshow{
+    position:absolute;
+    width:100%;
+    height:700px;
+    top:80px;
+    left:0;
+    z-index:-1;
+    background: linear-gradient(to bottom,rgb(0,0,0,0.9),rgb(0,0,0,0.2)) 
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:700px;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1s;
+    background: linear-gradient(to bottom,rgb(0,0,0,0.9),rgb(0,0,0,0.2)) 
+}
+
+.slide::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:700px;
+    background: linear-gradient(to bottom,rgb(0,0,0,0.9),rgb(0,0,0,0.2)) 
+}
+
+.slide.active{
+    opacity:1;
+}
+/* nút chuyển */
+.prev, .next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:40px;
+    background:rgba(0,0,0,0.4);
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:50%;
+    transition:0.3s;
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+
+.prev:hover, .next:hover{
+    background:rgba(0,0,0,0.7);
+}
         
     </style>
 </head>
 <body>
     <div class="menu-icon">
- <i class='bx bx-menu open-menu-icon'>
+ <i class='bx bx-menu open-menu-icon'>   
+</div>
+<div class="slideshow">
+    <img src="https://upcontent.vn/wp-content/uploads/2024/07/mau-banner-giay-nam-3-1536x960.jpg" class="slide">
+    <img src="https://upcontent.vn/wp-content/uploads/2024/07/mau-banner-giay-nam-4.jpg" class="slide">
+    <img src="https://upcontent.vn/wp-content/uploads/2024/07/mau-banner-giay-nu-1.jpg" class="slide">
 
+    <!-- nút trái -->
+    <button class="prev">&#10094;</button>
+
+    <!-- nút phải -->
+    <button class="next">&#10095;</button>
  </i>
     </div>
     <div class="left-menu" style="display:none;" >
@@ -513,7 +582,6 @@
         <li><a href="#service">SERVICE</a></li>
         <li><a href="#contact">CONTACT</a></li>
     </ul>
-    
     </div>
     <i class='bx bxs-phone-call bx-tada icon-call' ></i>
     
@@ -654,10 +722,6 @@
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120119.50123666457!2d105.70848032215603!3d19.808854893340317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3136f7fe237e2277%3A0xa13832367bfc213a!2zVGhhbmggSMOzYSwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1769006018228!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 </div>
- 
-    <!-- <div class="aboutFame">
-        <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ_kQeQgRokXvZkbAPFVGQQgPBT7DfpEDhTl7gK7dJNhPFkzBOQE7N1PbB0JMrThH-1Ipv2UOIuE_v9SKLXPC_3vhRVvEoCHM9r4yc&usqp=CAc" alt="">
-    </div> -->
     <script>
         var disableIcon = document.querySelector('.disable-menu');
         var leftMenu = document.querySelector('.left-menu');
@@ -686,6 +750,43 @@
     disableIcon.addEventListener("click",function(){
         leftMenu.style.display = "none";
     })
+</script>
+<!-- slide show -->
+    <script>
+
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function showSlide(i){
+
+    slides[index].classList.remove("active");
+
+    index = i;
+
+    if(index >= slides.length){
+        index = 0;
+    }
+
+    if(index < 0){
+        index = slides.length - 1;
+    }
+
+    slides[index].classList.add("active");
+}
+
+document.querySelector(".next").onclick = function(){
+    showSlide(index + 1);
+}
+
+document.querySelector(".prev").onclick = function(){
+    showSlide(index - 1);
+}
+
+
+setInterval(function(){
+    showSlide(index + 1);
+},3000);
+
 </script>
 </body>
 </html>
